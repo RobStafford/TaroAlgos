@@ -61,3 +61,33 @@ function longestCommonPrefix(strs: string[]): string {
     }
     return commonPrefix;
 };
+
+function merge(nums1: number[], m: number, nums2: number[], n: number): void {
+    let i = m - 1;       // last valid in nums1
+    let j = n - 1;       // last in nums2
+    let k = m + n - 1;   // write index in nums1 (end)
+
+  while (j >= 0) { // while nums2 has items
+    if (i >= 0 && nums1[i] > nums2[j]) {
+      nums1[k--] = nums1[i--];
+    } else {
+      nums1[k--] = nums2[j--];
+    }
+  }
+};
+
+function romanToInt(s: string): number {
+    if (s.length === 0) return 0
+    let total: number = 0;
+    let place = 0;
+    const val: Record<string, number> = { I:1, V:5, X:10, L:50, C:100, D:500, M:1000 };
+    for (let i = 0; i < s.length; i++) {
+        const curr = val[s[i]];
+        if (curr === undefined) throw new Error(`Invalid Roman numeral: ${s[i]}`);
+
+        const next = i + 1 < s.length ? val[s[i + 1]] ?? 0 : 0;
+        total += curr < next ? -curr : curr;
+    }
+
+    return total;
+};
